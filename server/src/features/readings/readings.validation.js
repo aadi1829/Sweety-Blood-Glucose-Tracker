@@ -1,5 +1,5 @@
-import { isValidDate, today } from '../../utils/date.js';
 import { HttpError } from '../../utils/HttpError.js';
+import { parseDate } from '../../utils/parseDate.js';
 import { SLOT_LABELS } from './slots.js';
 
 const MIN_VALUE = 40;
@@ -17,18 +17,6 @@ function parseValue(input) {
   }
 
   return value;
-}
-
-function parseDate(input) {
-  if (typeof input !== 'string' || !isValidDate(input)) {
-    throw new HttpError(400, 'Please enter a valid date.');
-  }
-
-  if (input > today()) {
-    throw new HttpError(400, 'Date cannot be in the future.');
-  }
-
-  return input;
 }
 
 function parseSlot(input) {

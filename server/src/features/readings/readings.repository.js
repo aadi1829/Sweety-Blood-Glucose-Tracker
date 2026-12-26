@@ -14,6 +14,15 @@ export async function findReadings(userId) {
   return rows;
 }
 
+export async function findReadingsOnDate(userId, date) {
+  const { rows } = await pool.query(
+    `SELECT ${COLUMNS} FROM readings WHERE user_id = $1 AND reading_date = $2`,
+    [userId, date],
+  );
+
+  return rows;
+}
+
 export async function countReadingsOnDate(userId, date) {
   const { rows } = await pool.query(
     'SELECT COUNT(*)::int AS total FROM readings WHERE user_id = $1 AND reading_date = $2',
