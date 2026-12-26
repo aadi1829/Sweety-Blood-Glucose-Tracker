@@ -1,18 +1,12 @@
-import { readFile } from 'node:fs/promises';
 import request from 'supertest';
 import { app } from '../src/app.js';
 import { pool } from '../src/db/pool.js';
+import { clearTables, createTables } from './database.js';
 
 const user = { name: 'Asha', email: 'asha@example.com', password: 'secret123' };
 
-beforeAll(async () => {
-  const schema = await readFile(new URL('../src/db/schema.sql', import.meta.url), 'utf8');
-  await pool.query(schema);
-});
-
-beforeEach(async () => {
-  await pool.query('TRUNCATE users CASCADE');
-});
+beforeAll(createTables);
+beforeEach(clearTables);
 
 afterAll(async () => {
   await pool.end();

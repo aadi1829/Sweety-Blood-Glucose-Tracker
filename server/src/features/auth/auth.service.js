@@ -1,12 +1,12 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { UNIQUE_VIOLATION } from '../../db/errorCodes.js';
 import { env } from '../../config/env.js';
 import { HttpError } from '../../utils/HttpError.js';
 import { createUser, findUserByEmail } from './users.repository.js';
 
 const SALT_ROUNDS = 10;
 const TOKEN_LIFETIME = '7d';
-const UNIQUE_VIOLATION = '23505';
 
 function createSession({ id, name, email }) {
   const token = jwt.sign({ userId: id }, env.jwtSecret, { expiresIn: TOKEN_LIFETIME });
