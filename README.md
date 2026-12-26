@@ -4,7 +4,22 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 
 **Stack:** React (Vite), Node.js, Express, PostgreSQL
 
+## Run with Docker
+
+The quickest way to try the app. Only Docker is needed.
+
+```bash
+docker compose up --build -d
+docker compose exec server node src/db/seed.js
+```
+
+Open http://localhost:8080 and log in with `demo@sweety.test` / `demo1234`.
+
+Stop it with `docker compose down`. Add `-v` to also delete the data.
+
 ## Requirements
+
+For running without Docker:
 
 - Node.js 22.12 or later
 - PostgreSQL 15 or later, running locally
@@ -114,4 +129,4 @@ client/src
 - Keep the login token in an HTTP-only cookie instead of local storage.
 - Limit repeated login attempts.
 - Use each user's time zone for dates.
-- Add frontend tests and Docker setup.
+- Add frontend tests.
