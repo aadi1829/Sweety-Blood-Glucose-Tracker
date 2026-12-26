@@ -9,13 +9,15 @@ A small web app where a diabetes patient records up to 4 blood glucose readings 
 The quickest way to try the app. Only Docker is needed.
 
 ```bash
-docker compose up --build -d
+docker compose up --build -d --wait
 docker compose exec server node src/db/seed.js
 ```
 
 Open http://localhost:8080 and log in with `demo@sweety.test` / `demo1234`.
 
 Stop it with `docker compose down`. Add `-v` to also delete the data.
+
+Two optional variables can be set before starting: `JWT_SECRET`, and `TZ` (default `Asia/Kolkata`).
 
 ## Requirements
 
@@ -45,7 +47,7 @@ createdb sweety_test
 ### 3. Add environment variables
 
 ```bash
-cd server
+cd ../server
 cp .env.example .env
 ```
 

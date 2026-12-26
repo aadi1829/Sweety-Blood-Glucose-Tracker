@@ -10,7 +10,8 @@ function parseValue(input) {
     throw new HttpError(400, 'Please enter a glucose value.');
   }
 
-  const value = Number(input);
+  const isNumberOrText = typeof input === 'number' || typeof input === 'string';
+  const value = isNumberOrText ? Number(input) : NaN;
 
   if (!Number.isInteger(value) || value < MIN_VALUE || value > MAX_VALUE) {
     throw new HttpError(400, `Value must be between ${MIN_VALUE} and ${MAX_VALUE} mg/dl.`);

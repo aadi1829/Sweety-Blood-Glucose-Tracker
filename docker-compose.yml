@@ -23,13 +23,18 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:4000/api/health']
+      interval: 2s
+      retries: 15
 
   client:
     build: ./client
     ports:
       - '127.0.0.1:8080:80'
     depends_on:
-      - server
+      server:
+        condition: service_healthy
 
 volumes:
   db-data:

@@ -7,6 +7,8 @@ import { pool } from './pool.js';
 
 const DEMO_USER = { name: 'Demo User', email: 'demo@sweety.test', password: 'demo1234' };
 const DAYS_OF_HISTORY = 60;
+// Today is left half empty so that new readings can be added straight away.
+const SLOTS_FILLED_TODAY = 2;
 const TYPICAL_VALUES = { fasting: 95, after_breakfast: 140, after_lunch: 150, after_dinner: 145 };
 
 function daysAgo(days) {
@@ -26,7 +28,10 @@ const user = await createUser({
 });
 
 for (let day = 0; day < DAYS_OF_HISTORY; day += 1) {
-  for (const [index, slot] of Object.keys(SLOT_LABELS).entries()) {
+  const slots = Object.keys(SLOT_LABELS);
+  const filledSlots = day === 0 ? slots.slice(0, SLOTS_FILLED_TODAY) : slots;
+
+  for (const [index, slot] of filledSlots.entries()) {
     const variation = ((day * 7 + index * 11) % 31) - 15;
 
     await insertReading(user.id, {

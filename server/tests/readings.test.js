@@ -37,6 +37,8 @@ test.each([
   [{ value: 39 }, 'Value must be between 40 and 600 mg/dl.'],
   [{ value: 601 }, 'Value must be between 40 and 600 mg/dl.'],
   [{ value: 100.5 }, 'Value must be between 40 and 600 mg/dl.'],
+  [{ value: [100] }, 'Value must be between 40 and 600 mg/dl.'],
+  [{ date: '0000-01-01' }, 'Please enter a valid date.'],
   [{ date: '2999-01-01' }, 'Date cannot be in the future.'],
   [{ date: '2026-02-30' }, 'Please enter a valid date.'],
 ])('rejects %o', async (details, message) => {

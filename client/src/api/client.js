@@ -18,6 +18,8 @@ export async function request(path, { method = 'GET', body } = {}) {
       ...(token && { Authorization: `Bearer ${token}` }),
     },
     body: body && JSON.stringify(body),
+  }).catch(() => {
+    throw new Error('Cannot reach the server. Please check your connection.');
   });
 
   if (response.status === 204) {

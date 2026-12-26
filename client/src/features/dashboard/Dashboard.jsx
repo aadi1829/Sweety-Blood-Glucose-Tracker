@@ -70,6 +70,8 @@ export function Dashboard({ user, onLogout }) {
 
       {(error || deleteError) && <p className="error" role="alert">{error || deleteError}</p>}
 
+      {!reports && !error && <p className="muted">Loading reports…</p>}
+
       {reports && (
         <>
           <ReportCard title="Daily" report={reports.daily}>

@@ -16,4 +16,8 @@ app.use('/api/auth', authRouter);
 app.use('/api/readings', readingsRouter);
 app.use('/api/reports', reportsRouter);
 
+app.use((req, res) => {
+  res.status(404).json({ message: 'Route not found.' });
+});
+
 app.use(errorHandler);

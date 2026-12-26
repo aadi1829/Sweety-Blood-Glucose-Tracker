@@ -5,7 +5,13 @@ export function errorHandler(error, req, res, next) {
     console.error(error);
   }
 
-  const message = status === 500 ? 'Something went wrong. Please try again.' : error.message;
+  let message = error.message;
+
+  if (status === 500) {
+    message = 'Something went wrong. Please try again.';
+  } else if (error.type === 'entity.parse.failed') {
+    message = 'The request body is not valid JSON.';
+  }
 
   res.status(status).json({ message });
 }

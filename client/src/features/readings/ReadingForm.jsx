@@ -10,12 +10,14 @@ export function ReadingForm({ date, reading, onSaved, onCancel }) {
     value: reading?.value ?? '',
   });
   const [error, setError] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
 
   const handleChange = (event) => setForm({ ...form, [event.target.name]: event.target.value });
 
   async function handleSubmit(event) {
     event.preventDefault();
     setError('');
+    setIsSaving(true);
 
     try {
       await saveReading({ ...form, id: reading?.id });
@@ -23,6 +25,8 @@ export function ReadingForm({ date, reading, onSaved, onCancel }) {
       onSaved(form.date);
     } catch (saveError) {
       setError(saveError.message);
+    } finally {
+      setIsSaving(false);
     }
   }
 
@@ -48,12 +52,19 @@ export function ReadingForm({ date, reading, onSaved, onCancel }) {
 
       <label>
         Value (mg/dl)
-        <input name="value" type="number" value={form.value} onChange={handleChange} />
+        <input
+          name="value"
+          type="number"
+          value={form.value}
+          onChange={handleChange}
+          // Brings the form into view when Edit is clicked further down the page.
+          autoFocus={Boolean(reading)}
+        />
       </label>
 
       {error && <p className="error" role="alert">{error}</p>}
 
-      <button type="submit">{reading ? 'Save changes' : 'Add reading'}</button>
+      <button type="submit" disabled={isSaving}>{reading ? 'Save changes' : 'Add reading'}</button>
       {reading && (
         <button type="button" className="link" onClick={onCancel}>
           Cancel
