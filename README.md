@@ -23,7 +23,7 @@ Two optional variables can be set before starting: `JWT_SECRET`, and `TZ` (defau
 
 For running without Docker:
 
-- Node.js 22.12 or later
+- Node.js 22.13 or later
 - PostgreSQL 15 or later, running locally
 
 ## Setup
@@ -78,8 +78,16 @@ Open http://localhost:5173.
 
 ## Test
 
+Server:
+
 ```bash
 cd server && npm test
+```
+
+Client (needs no database):
+
+```bash
+cd client && npm test
 ```
 
 ## API
@@ -128,7 +136,8 @@ client/src
 
 ### With more time
 
-- Keep the login token in an HTTP-only cookie instead of local storage.
-- Limit repeated login attempts.
-- Use each user's time zone for dates.
-- Add frontend tests.
+- Keep the login token in an HTTP-only cookie instead of local storage, so injected scripts cannot read it.
+- Limit repeated login attempts to slow down password guessing.
+- Use each user's time zone, so "today" is correct for people outside the server's zone.
+- Show the full reading history in the app, using the paginated list.
+- Extend the frontend tests to login and reports, as only the reading form is covered now.
