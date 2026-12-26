@@ -114,4 +114,4 @@ client/src
 - Keep the login token in an HTTP-only cookie instead of local storage.
 - Limit repeated login attempts.
 - Use each user's time zone for dates.
-- Add frontend tests, a monthly chart and Docker setup.
+- Add frontend tests and Docker setup.

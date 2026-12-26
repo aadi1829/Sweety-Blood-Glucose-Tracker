@@ -1,4 +1,8 @@
 :root {
+  --series-fasting: #257de0;
+  --series-after-breakfast: #f47230;
+  --series-after-lunch: #00b894;
+  --series-after-dinner: #f2a600;
   --accent: #0f766e;
   --border: #e2e8f0;
   --muted: #64748b;
@@ -128,4 +132,23 @@ dd {
 
 .readings span {
   margin-right: auto;
+}
+
+table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  padding: 0.35rem;
+  text-align: right;
+  border-top: 1px solid var(--border);
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
 }

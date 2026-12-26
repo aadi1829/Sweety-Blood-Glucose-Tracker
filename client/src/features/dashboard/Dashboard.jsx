@@ -3,6 +3,7 @@ import { today } from '../../utils/date.js';
 import { ReadingForm } from '../readings/ReadingForm.jsx';
 import { ReadingList } from '../readings/ReadingList.jsx';
 import { deleteReading } from '../readings/readingsApi.js';
+import { MonthlyChart } from '../reports/MonthlyChart.jsx';
 import { ReportCard } from '../reports/ReportCard.jsx';
 import { useReports } from '../reports/useReports.js';
 
@@ -79,6 +80,7 @@ export function Dashboard({ user, onLogout }) {
             />
           </ReportCard>
           <ReportCard title="Month-to-date" report={reports.monthToDate} />
+          <MonthlyChart readings={reports.monthToDate.readings} />
           <ReportCard title="Previous month" report={reports.monthly} />
         </>
       )}

@@ -14,10 +14,12 @@ export async function findReadings(userId) {
   return rows;
 }
 
-export async function findReadingsOnDate(userId, date) {
+export async function findReadingsBetween(userId, { from, to }) {
   const { rows } = await pool.query(
-    `SELECT ${COLUMNS} FROM readings WHERE user_id = $1 AND reading_date = $2`,
-    [userId, date],
+    `SELECT ${COLUMNS} FROM readings
+     WHERE user_id = $1 AND reading_date BETWEEN $2 AND $3
+     ORDER BY reading_date`,
+    [userId, from, to],
   );
 
   return rows;

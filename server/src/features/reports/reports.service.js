@@ -1,4 +1,4 @@
-import { findReadingsOnDate } from '../readings/readings.repository.js';
+import { findReadingsBetween } from '../readings/readings.repository.js';
 import { SLOT_LABELS } from '../readings/slots.js';
 import { getMonthToDate, getPreviousMonth } from './dateRanges.js';
 import { findStats } from './reports.repository.js';
@@ -11,19 +11,27 @@ async function buildReport(userId, range) {
   return { ...range, ...stats };
 }
 
-async function buildDailyReport(userId, date) {
-  const report = await buildReport(userId, { from: date, to: date });
-  const readings = await findReadingsOnDate(userId, date);
-
-  readings.sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
+async function buildReportWithReadings(userId, range) {
+  const [report, readings] = await Promise.all([
+    buildReport(userId, range),
+    findReadingsBetween(userId, range),
+  ]);
 
   return { ...report, readings };
+}
+
+async function buildDailyReport(userId, date) {
+  const report = await buildReportWithReadings(userId, { from: date, to: date });
+
+  report.readings.sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
+
+  return report;
 }
 
 export async function getReports(userId, date) {
   const [daily, monthToDate, monthly] = await Promise.all([
     buildDailyReport(userId, date),
-    buildReport(userId, getMonthToDate(date)),
+    buildReportWithReadings(userId, getMonthToDate(date)),
     buildReport(userId, getPreviousMonth(date)),
   ]);
 

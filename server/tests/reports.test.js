@@ -38,6 +38,7 @@ test('summarises the day, month-to-date and previous month', async () => {
   expect(body.daily).toMatchObject({ count: 2, highest: 150, lowest: 95, average: 122.5 });
   expect(body.daily.readings.map((reading) => reading.slot)).toEqual(['fasting', 'after_lunch']);
   expect(body.monthToDate).toMatchObject({ count: 3, highest: 150, lowest: 95, average: 115 });
+  expect(body.monthToDate.readings.map((reading) => reading.value)).toEqual([100, 150, 95]);
   expect(body.monthly).toMatchObject({ count: 1, average: 120 });
 });
 
