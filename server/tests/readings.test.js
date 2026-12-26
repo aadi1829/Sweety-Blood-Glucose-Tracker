@@ -65,6 +65,27 @@ test('allows only 4 readings per day', async () => {
   expect(response.body.message).toBe('You can add only 4 readings per day.');
 });
 
+test('returns readings one page at a time, newest first', async () => {
+  for (const date of ['2026-10-01', '2026-10-02', '2026-10-03']) {
+    await addReading({ date });
+  }
+
+  const response = await request(app)
+    .get('/api/readings?page=2&limit=2')
+    .set('Authorization', `Bearer ${token}`);
+
+  expect(response.body).toMatchObject({ page: 2, limit: 2, total: 3 });
+  expect(response.body.readings.map(({ date }) => date)).toEqual(['2026-10-01']);
+});
+
+test.each(['page=0', 'limit=abc', 'page=1&page=2'])('rejects the query %s', async (query) => {
+  const response = await request(app)
+    .get(`/api/readings?${query}`)
+    .set('Authorization', `Bearer ${token}`);
+
+  expect(response.status).toBe(400);
+});
+
 test('hides readings from other users', async () => {
   const { body } = await addReading();
   const otherToken = await signupAs('ravi@example.com');

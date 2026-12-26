@@ -4,6 +4,8 @@ import { SLOT_LABELS } from './slots.js';
 
 const MIN_VALUE = 40;
 const MAX_VALUE = 600;
+const DEFAULT_PAGE_SIZE = 20;
+const MAX_PAGE_SIZE = 100;
 
 function parseValue(input) {
   if (input === undefined || input === null || String(input).trim() === '') {
@@ -34,6 +36,25 @@ export function parseReading(body = {}) {
     slot: parseSlot(body.slot),
     value: parseValue(body.value),
   };
+}
+
+function parsePositiveNumber(input, fallback, name) {
+  if (input === undefined) {
+    return fallback;
+  }
+
+  if (!/^[1-9]\d{0,8}$/.test(input)) {
+    throw new HttpError(400, `${name} must be a positive whole number.`);
+  }
+
+  return Number(input);
+}
+
+export function parsePagination(query) {
+  const page = parsePositiveNumber(query.page, 1, 'Page');
+  const limit = parsePositiveNumber(query.limit, DEFAULT_PAGE_SIZE, 'Limit');
+
+  return { page, limit: Math.min(limit, MAX_PAGE_SIZE) };
 }
 
 export function parseReadingId(input) {

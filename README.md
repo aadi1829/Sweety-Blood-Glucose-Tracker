@@ -91,7 +91,7 @@ All routes except signup and login need an `Authorization: Bearer <token>` heade
 | POST | `/api/auth/signup` | Create an account |
 | POST | `/api/auth/login` | Log in |
 | GET | `/api/auth/me` | Current user |
-| GET | `/api/readings` | List readings |
+| GET | `/api/readings` | List readings, newest first (`?page=1&limit=20`, limit up to 100) |
 | POST | `/api/readings` | Add a reading |
 | PUT | `/api/readings/:id` | Edit a reading |
 | DELETE | `/api/readings/:id` | Delete a reading |

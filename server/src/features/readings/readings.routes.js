@@ -1,16 +1,21 @@
 import { Router } from 'express';
 import { requireAuth } from '../../middleware/requireAuth.js';
-import { findReadings } from './readings.repository.js';
+import { countReadings, findReadings } from './readings.repository.js';
 import { addReading, removeReading, updateReading } from './readings.service.js';
-import { parseReading, parseReadingId } from './readings.validation.js';
+import { parsePagination, parseReading, parseReadingId } from './readings.validation.js';
 
 export const readingsRouter = Router();
 
 readingsRouter.use(requireAuth);
 
 readingsRouter.get('/', async (req, res) => {
-  const readings = await findReadings(req.userId);
-  res.json({ readings });
+  const pagination = parsePagination(req.query);
+  const [readings, total] = await Promise.all([
+    findReadings(req.userId, pagination),
+    countReadings(req.userId),
+  ]);
+
+  res.json({ readings, ...pagination, total });
 });
 
 readingsRouter.post('/', async (req, res) => {
